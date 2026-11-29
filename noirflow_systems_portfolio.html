@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoirFlow Systems — B2B Workflow &amp; AI Automation Studio</title>
+  <meta
+    name="description"
+    content="Faceless B2B workflow and AI automation studio building fixed-scope n8n, Google Sheets/Excel, and AI systems for international operators."
+  />
+
+  <!-- Google Fonts: Inter & JetBrains Mono for technical precision -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            noir: {
+              base: '#0b0d10',
+              surface: '#11141a',
+              elevated: '#161b22',
+              border: '#232a35',
+              borderSubtle: '#1a2029',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base dark charcoal surface and crisp legibility */
+    body {
+      background-color: #0b0d10;
+      color: #f3f4f6;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural grid background */
+    .bg-grid-subtle {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Responsive 16:9 YouTube iframe wrapper */
+    .video-frame-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background-color: #090b0e;
+      overflow: hidden;
+      border-radius: 0.75rem;
+    }
+
+    .video-frame-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+
+<body class="bg-noir-base text-gray-100 antialiased selection:bg-cyan-500/20 selection:text-cyan-200">
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-noir-border bg-noir-base/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Identity + Inline Geometric Emblem -->
+      <a href="#top" class="group flex items-center gap-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400/50">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-noir-border bg-noir-surface transition-colors group-hover:border-cyan-400/40">
+          <!-- Custom Geometric Hexagonal Node Emblem -->
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <polygon
+              points="32,5 56,18.5 56,45.5 32,59 8,45.5 8,18.5"
+              stroke="#e5e7eb"
+              stroke-width="2.2"
+              fill="#11151c"
+            />
+            <polygon
+              points="32,14 47.5,23 47.5,41 32,50 16.5,41 16.5,23"
+              stroke="#64748b"
+              stroke-width="1.6"
+              fill="none"
+            />
+            <line x1="32" y1="14" x2="32" y2="25" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="47.5" y1="23" x2="38.2" y2="28.5" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="47.5" y1="41" x2="38.2" y2="35.5" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="32" y1="50" x2="32" y2="39" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="16.5" y1="41" x2="25.8" y2="35.5" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="16.5" y1="23" x2="25.8" y2="28.5" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="32" cy="32" r="6.5" fill="#0b0d10" stroke="#f8fafc" stroke-width="2.2" />
+            <circle cx="32" cy="32" r="2.2" fill="#22d3ee" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <div class="truncate text-sm font-semibold tracking-tight text-white sm:text-base">
+            NoirFlow Systems
+          </div>
+          <div class="hidden font-mono text-[11px] text-gray-400 sm:block">
+            n8n &bull; AI &bull; Sheets/Excel
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-6 text-sm text-gray-400 md:flex">
+        <a href="#demos" class="transition-colors hover:text-white">Live Demos</a>
+        <a href="#deliverables" class="transition-colors hover:text-white">Deliverables</a>
+        <a href="#terms" class="transition-colors hover:text-white">Payment Terms</a>
+      </nav>
+
+      <!-- Direct Email CTA -->
+      <a
+        href="mailto:noirflow.systems@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20NoirFlow%20Systems"
+        class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-medium text-cyan-200 transition hover:border-cyan-400/60 hover:bg-cyan-500/20 sm:px-4 sm:text-sm"
+      >
+        <svg class="h-4 w-4 text-cyan-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+          <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+        </svg>
+        <span>Contact Studio</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="bg-grid-subtle border-b border-noir-border">
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div class="max-w-3xl">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-noir-border bg-noir-surface px-3.5 py-1.5 font-mono text-xs text-emerald-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span>FIXED-SCOPE B2B AUTOMATION STUDIO</span>
+          </div>
+
+          <h1 class="text-3xl font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+            Bespoke <span class="text-cyan-300">n8n</span> &amp; AI workflows built for clean operations.
+          </h1>
+
+          <p class="mt-5 text-base leading-relaxed text-gray-300 sm:text-lg">
+            NoirFlow Systems designs, tests, and delivers reliable workflow automations connecting
+            <span class="font-medium text-white">n8n</span>,
+            <span class="font-medium text-white">Google Sheets / Excel</span>, and
+            <span class="font-medium text-white">AI models</span>—eliminating manual bottlenecks,
+            spreadsheet drift, and bloated recurring software stacks.
+          </p>
+
+          <!-- Action Buttons & Quick Metadata -->
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="#demos"
+              class="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-gray-950 transition hover:bg-gray-200"
+            >
+              Watch System Demos
+            </a>
+            <a
+              href="mailto:noirflow.systems@gmail.com?subject=Automation%20Scope%20Request%20%E2%80%94%20NoirFlow%20Systems"
+              class="inline-flex items-center justify-center rounded-xl border border-noir-border bg-noir-surface px-5 py-3 text-sm font-medium text-gray-100 transition hover:border-gray-500 hover:bg-noir-elevated"
+            >
+              noirflow.systems@gmail.com
+            </a>
+          </div>
+
+          <!-- Stack Strip -->
+          <div class="mt-8 flex flex-wrap items-center gap-2.5 pt-2 font-mono text-xs text-gray-400">
+            <span class="rounded-lg border border-noir-borderSubtle bg-noir-surface px-3 py-1.5">n8n Workflows</span>
+            <span class="rounded-lg border border-noir-borderSubtle bg-noir-surface px-3 py-1.5">AI Qualification &amp; Extraction</span>
+            <span class="rounded-lg border border-noir-borderSubtle bg-noir-surface px-3 py-1.5">Google Sheets &amp; Excel</span>
+            <span class="rounded-lg border border-noir-borderSubtle bg-noir-surface px-3 py-1.5">Done-For-You Handover</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Walkthrough Demos Section -->
+    <section id="demos" class="border-b border-noir-border py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-wider text-cyan-300">System Walkthroughs</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Production workflow demos
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-gray-400 sm:text-base">
+            Each build is structured around deterministic data routing, AI reasoning where it adds
+            real leverage, and clean tabular records your team can audit immediately.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <!-- Demo 1: Automated AI Lead Qualification & CRM Logging -->
+          <article class="flex flex-col justify-between rounded-2xl border border-noir-border bg-noir-surface p-5 transition hover:border-gray-600/80">
+            <div>
+              <div class="video-frame-wrapper border border-noir-borderSubtle">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/pSmc9EEf75U?rel=0&modestbranding=1"
+                  title="Automated AI Lead Qualification &amp; CRM Logging Demo"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between gap-2">
+                <span class="rounded-md border border-cyan-400/25 bg-cyan-500/10 px-2.5 py-1 font-mono text-[11px] text-cyan-200">
+                  01 / LEAD OPS
+                </span>
+                <span class="font-mono text-[11px] text-gray-500">n8n + AI + Sheets</span>
+              </div>
+
+              <h3 class="mt-3 text-lg font-semibold leading-snug text-white">
+                Automated AI Lead Qualification &amp; CRM Logging
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-gray-400">
+                Captures incoming inquiries, scores intent and fit using AI, structures key fields
+                into Google Sheets/CRM tables, and dispatches instant alerts without manual copy-paste.
+              </p>
+            </div>
+
+            <div class="mt-6 border-t border-noir-borderSubtle pt-4">
+              <a
+                href="https://youtu.be/pSmc9EEf75U"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-300 transition hover:text-cyan-200"
+              >
+                <span>Open on YouTube</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Demo 2: Automated Order Processing, Email Alerts & Sheet Sync -->
+          <article class="flex flex-col justify-between rounded-2xl border border-noir-border bg-noir-surface p-5 transition hover:border-gray-600/80">
+            <div>
+              <div class="video-frame-wrapper border border-noir-borderSubtle">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/j0suAqX1KNs?rel=0&modestbranding=1"
+                  title="Automated Order Processing, Email Alerts &amp; Sheet Sync Demo"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between gap-2">
+                <span class="rounded-md border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-200">
+                  02 / ORDER SYNC
+                </span>
+                <span class="font-mono text-[11px] text-gray-500">n8n + Alerts + Sheets</span>
+              </div>
+
+              <h3 class="mt-3 text-lg font-semibold leading-snug text-white">
+                Automated Order Processing, Email Alerts &amp; Sheet Sync
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-gray-400">
+                Processes incoming orders automatically, normalizes line items into spreadsheets,
+                and triggers timely email notifications so fulfillment stays fast and error-free.
+              </p>
+            </div>
+
+            <div class="mt-6 border-t border-noir-borderSubtle pt-4">
+              <a
+                href="https://youtu.be/j0suAqX1KNs"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-300 transition hover:text-cyan-200"
+              >
+                <span>Open on YouTube</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Demo 3: AI Expense Logger from Text, Voice & Receipts to Google Sheets -->
+          <article class="flex flex-col justify-between rounded-2xl border border-noir-border bg-noir-surface p-5 transition hover:border-gray-600/80">
+            <div>
+              <div class="video-frame-wrapper border border-noir-borderSubtle">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/4kb0qiN-diw?rel=0&modestbranding=1"
+                  title="AI Expense Logger from Text, Voice &amp; Receipts to Google Sheets Demo"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between gap-2">
+                <span class="rounded-md border border-cyan-400/25 bg-cyan-500/10 px-2.5 py-1 font-mono text-[11px] text-cyan-200">
+                  03 / EXPENSE AI
+                </span>
+                <span class="font-mono text-[11px] text-gray-500">n8n + AI + Sheets</span>
+              </div>
+
+              <h3 class="mt-3 text-lg font-semibold leading-snug text-white">
+                AI Expense Logger from Text, Voice &amp; Receipts to Google Sheets
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-gray-400">
+                Turns quick text notes, voice messages, and receipt captures into categorized
+                expense entries inside Google Sheets with clean amounts, dates, and auditability.
+              </p>
+            </div>
+
+            <div class="mt-6 border-t border-noir-borderSubtle pt-4">
+              <a
+                href="https://youtu.be/4kb0qiN-diw"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-300 transition hover:text-cyan-200"
+              >
+                <span>Open on YouTube</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fixed-Scope Done-For-You Deliverables & Payment Terms -->
+    <section id="deliverables" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <!-- Left Column: Fixed-Scope Deliverables -->
+          <div class="rounded-2xl border border-noir-border bg-noir-surface p-6 sm:p-8 lg:col-span-7">
+            <p class="font-mono text-xs uppercase tracking-wider text-cyan-300">
+              Fixed-Scope Delivery
+            </p>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white">
+              What every Done-For-You build includes
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-gray-400">
+              Every project is scoped upfront with clear boundaries, tested end-to-end, and handed
+              over so you own the system cleanly without ongoing agency lock-in.
+            </p>
+
+            <ul class="mt-7 space-y-5">
+              <li class="flex items-start gap-4 rounded-xl border border-noir-borderSubtle bg-noir-base/70 p-4">
+                <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 font-mono text-xs font-medium text-cyan-300">
+                  01
+                </span>
+                <div>
+                  <h3 class="text-sm font-semibold text-white sm:text-base">
+                    Production n8n Workflow (JSON Export)
+                  </h3>
+                  <p class="mt-1 text-sm leading-relaxed text-gray-400">
+                    Clean, modular workflow JSON ready to import directly into your n8n instance,
+                    configured with structured nodes, prompts, and clear error handling.
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-4 rounded-xl border border-noir-borderSubtle bg-noir-base/70 p-4">
+                <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 font-mono text-xs font-medium text-cyan-300">
+                  02
+                </span>
+                <div>
+                  <h3 class="text-sm font-semibold text-white sm:text-base">
+                    Google Sheet / Excel Data Structure
+                  </h3>
+                  <p class="mt-1 text-sm leading-relaxed text-gray-400">
+                    Purpose-built columns, status fields, and clean schema aligned with your
+                    workflow so incoming records land in an organized operational table.
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-4 rounded-xl border border-noir-borderSubtle bg-noir-base/70 p-4">
+                <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 font-mono text-xs font-medium text-cyan-300">
+                  03
+                </span>
+                <div>
+                  <h3 class="text-sm font-semibold text-white sm:text-base">
+                    Step-by-Step Setup Walkthrough Video
+                  </h3>
+                  <p class="mt-1 text-sm leading-relaxed text-gray-400">
+                    Dedicated walkthrough showing how credentials connect, how data flows through the
+                    pipeline, and how your team runs and maintains it day to day.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Column: Payment Terms & Direct Contact -->
+          <div id="terms" class="flex flex-col justify-between rounded-2xl border border-noir-border bg-noir-surface p-6 sm:p-8 lg:col-span-5">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-wider text-emerald-300">
+                Payment Protocol
+              </p>
+              <h2 class="mt-2 text-2xl font-bold tracking-tight text-white">
+                50 / 50 USDT Milestone Terms
+              </h2>
+              <p class="mt-3 text-sm leading-relaxed text-gray-400">
+                Transparent settlement tied directly to build start and verified completion.
+              </p>
+
+              <div class="mt-6 space-y-4">
+                <div class="rounded-xl border border-noir-borderSubtle bg-noir-base/70 p-4">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-medium text-cyan-300">STAGE 01 &bull; 50%</span>
+                    <span class="rounded bg-noir-elevated px-2 py-0.5 font-mono text-[11px] text-gray-300">
+                      Upfront Deposit
+                    </span>
+                  </div>
+                  <p class="mt-2 text-sm leading-relaxed text-gray-300">
+                    50% upfront deposit via <span class="font-semibold text-white">USDT (TRC20 or BEP20)</span>
+                    to lock scope, schedule build slot, and begin development.
+                  </p>
+                </div>
+
+                <div class="rounded-xl border border-noir-borderSubtle bg-noir-base/70 p-4">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-medium text-emerald-300">STAGE 02 &bull; 50%</span>
+                    <span class="rounded bg-noir-elevated px-2 py-0.5 font-mono text-[11px] text-gray-300">
+                      Pre-Handover
+                    </span>
+                  </div>
+                  <p class="mt-2 text-sm leading-relaxed text-gray-300">
+                    Remaining 50% due upon <span class="font-semibold text-white">live video verification</span>
+                    demonstrating the working workflow prior to final file handover.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct Contact Box -->
+            <div class="mt-8 rounded-xl border border-cyan-400/25 bg-cyan-500/[0.06] p-4">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-200">
+                Start a Scope Discussion
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-gray-300">
+                Send your current process bottleneck and target workflow goals directly to:
+              </p>
+              <a
+                href="mailto:noirflow.systems@gmail.com?subject=New%20Automation%20Scope%20%E2%80%94%20NoirFlow%20Systems"
+                class="mt-3 flex items-center justify-between rounded-lg border border-noir-border bg-noir-base px-3.5 py-2.5 font-mono text-xs text-white transition hover:border-cyan-400/50"
+              >
+                <span class="truncate">noirflow.systems@gmail.com</span>
+                <span class="ml-2 shrink-0 text-cyan-300" aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-noir-border bg-noir-base">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 64 64"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <polygon
+            points="32,5 56,18.5 56,45.5 32,59 8,45.5 8,18.5"
+            stroke="#94a3b8"
+            stroke-width="2.4"
+            fill="#11151c"
+          />
+          <circle cx="32" cy="32" r="6" fill="#0b0d10" stroke="#e5e7eb" stroke-width="2.2" />
+          <circle cx="32" cy="32" r="2" fill="#22d3ee" />
+        </svg>
+        <span class="text-sm font-medium text-gray-300">NoirFlow Systems</span>
+        <span class="text-gray-600">&bull;</span>
+        <span class="font-mono text-xs text-gray-500">B2B Workflow &amp; AI Automation</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 font-mono text-xs text-gray-400">
+        <a href="mailto:noirflow.systems@gmail.com" class="transition-colors hover:text-white">
+          noirflow.systems@gmail.com
+        </a>
+        <span class="text-gray-700">|</span>
+        <span>USDT (TRC20 / BEP20)</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
